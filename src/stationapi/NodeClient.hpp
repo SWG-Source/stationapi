@@ -3,6 +3,7 @@
 
 #include "UdpLibrary.hpp"
 
+#include <cstdint>
 #include <sstream>
 
 class NodeClient : public UdpConnectionHandler {
