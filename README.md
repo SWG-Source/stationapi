@@ -17,11 +17,15 @@ Uses the SOE libraries to implement chat features in a standalone utility. Ideal
 ## External Dependencies ##
 
 * c++14 compatible compiler
-* boost::program_options
+* Boost.Program_options (headers and library)
 * sqlite3
 * udplibrary - bundled in the Star Wars Galaxies official source
 
 ## Building ##
+
+CMake prefers the static Boost.Program_options library. If only the shared
+library is available, CMake uses it automatically. In that case, the matching
+shared library must also be installed on the machine running `stationchat`.
 
 Copy the udplibrary directory from the Star Wars Galaxies offical source to the top level swgchat directory, install the remaining dependencies via a package manager, then run the following:
 

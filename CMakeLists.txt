@@ -30,10 +30,24 @@ else()
 endif()
 
 add_definitions(-DBOOST_ALL_NO_LIB)
-set(Boost_USE_STATIC_LIBS ON)
 set(Boost_USE_MULTITHREADED ON)
 
-find_package(Boost COMPONENTS program_options REQUIRED)
+# FindBoost can reuse a cached library path even after a package update removes it.
+foreach(_lib Boost_PROGRAM_OPTIONS_LIBRARY_RELEASE Boost_PROGRAM_OPTIONS_LIBRARY_DEBUG)
+    if(IS_ABSOLUTE "${${_lib}}" AND NOT EXISTS "${${_lib}}")
+        unset(${_lib} CACHE)
+    endif()
+endforeach()
+
+# Prefer static linking on the VM. BoostConfig can find the headers alone.
+set(Boost_USE_STATIC_LIBS ON)
+find_package(Boost QUIET COMPONENTS program_options)
+if(NOT Boost_FOUND OR NOT Boost_PROGRAM_OPTIONS_FOUND)
+    message(STATUS "Static Boost.Program_options unavailable, trying shared Boost")
+    set(Boost_USE_STATIC_LIBS OFF)
+    find_package(Boost REQUIRED COMPONENTS program_options)
+endif()
+
 find_package(SQLite3 REQUIRED)
 
 add_subdirectory(externals)
